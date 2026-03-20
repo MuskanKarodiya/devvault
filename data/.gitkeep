@@ -1,0 +1,5 @@
+# Data directory
+
+This directory contains:
+- sample_solutions.json - Handcrafted demo data (10 entries)
+- test_queries.json - Test queries for evaluation

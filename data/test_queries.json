@@ -1,0 +1,34 @@
+{
+  "queries": [
+    {
+      "id": "test-001",
+      "query": "django authentication not working after migration",
+      "expected_tags": ["python", "django", "authentication"],
+      "type": "mixed"
+    },
+    {
+      "id": "test-002",
+      "query": "TypeError NoneType is not subscriptable",
+      "expected_tags": ["python", "none"],
+      "type": "exact_error"
+    },
+    {
+      "id": "test-003",
+      "query": "how to handle async operations in array map",
+      "expected_tags": ["javascript", "async", "promise"],
+      "type": "semantic"
+    },
+    {
+      "id": "test-004",
+      "query": "docker container keeps crashing with exit code 137",
+      "expected_tags": ["docker", "memory"],
+      "type": "mixed"
+    },
+    {
+      "id": "test-005",
+      "query": "react useEffect dependency array with object",
+      "expected_tags": ["javascript", "react", "hooks"],
+      "type": "semantic"
+    }
+  ]
+}

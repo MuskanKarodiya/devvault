@@ -1,0 +1,104 @@
+{
+  "solutions": [
+    {
+      "id": "demo-001",
+      "title": "Django Authentication Error After Database Migration",
+      "body": "After running `python manage.py migrate`, I started getting 'Authentication backend not found' error. The issue was that I had removed 'django.contrib.auth' from INSTALLED_APPS during the migration. Solution: Add 'django.contrib.auth.middleware.AuthenticationMiddleware' and 'django.contrib.auth' back to INSTALLED_APPS, then run migrations again.",
+      "tags": ["python", "django", "authentication", "migration"],
+      "language": "python",
+      "quality_score": 850,
+      "source": "stackoverflow",
+      "url": "https://stackoverflow.com/questions/12345"
+    },
+    {
+      "id": "demo-002",
+      "title": "React useEffect Infinite Loop with Dependency Array",
+      "body": "My useEffect was running infinitely because I was passing an object as a dependency. Objects are compared by reference in JavaScript. Solution: Use useMemo for the object or use individual primitive values in the dependency array. Example: useEffect(() => { ... }, [userId, status]) instead of useEffect(() => { ... }, [userConfig]).",
+      "tags": ["javascript", "react", "useeffect", "hooks"],
+      "language": "javascript",
+      "quality_score": 920,
+      "source": "stackoverflow",
+      "url": "https://stackoverflow.com/questions/23456"
+    },
+    {
+      "id": "demo-003",
+      "title": "Python TypeError: 'NoneType' Object is Not Subscriptable",
+      "body": "Getting 'TypeError: 'NoneType' object is not subscriptable' when accessing `data['key']`. The error occurs because `data` is None. Solution: Always check if the variable is None before accessing it. Use `if data is not None:` or `data = data or {}` to provide a default value.",
+      "tags": ["python", "error-handling", "none"],
+      "language": "python",
+      "quality_score": 780,
+      "source": "stackoverflow",
+      "url": "https://stackoverflow.com/questions/34567"
+    },
+    {
+      "id": "demo-004",
+      "title": "SQL Join Returns Duplicate Rows",
+      "body": "My JOIN query returns duplicate rows because there's a one-to-many relationship. Each row in the left table matches multiple rows in the right table. Solution: Use DISTINCT, or add more specific WHERE conditions, or use a subquery to limit the right table rows before joining.",
+      "tags": ["sql", "join", "duplicates"],
+      "language": "sql",
+      "quality_score": 890,
+      "source": "stackoverflow",
+      "url": "https://stackoverflow.com/questions/45678"
+    },
+    {
+      "id": "demo-005",
+      "title": "Git Commit Amend for Author Name Change",
+      "body": "I committed with wrong author name. To fix the most recent commit: `git commit --amend --author='New Name <email@example.com>'`. For multiple commits, use `git rebase -i HEAD~n` and mark commits as 'edit'. Note: Never amend pushed commits as it rewrites history.",
+      "tags": ["git", "version-control", "commit"],
+      "language": "git",
+      "quality_score": 950,
+      "source": "stackoverflow",
+      "url": "https://stackoverflow.com/questions/56789"
+    },
+    {
+      "id": "demo-006",
+      "title": "Docker Container Exit Code 137",
+      "body": "Container keeps exiting with code 137. This means the container was killed with SIGKILL (9 + 128 = 137). Usually caused by OOM (Out Of Memory) Killer. Solution: Increase container memory limit in docker-compose.yml or Docker run command. Check `docker stats` to see memory usage.",
+      "tags": ["docker", "containers", "memory", "oom"],
+      "language": "docker",
+      "quality_score": 880,
+      "source": "stackoverflow",
+      "url": "https://stackoverflow.com/questions/67890"
+    },
+    {
+      "id": "demo-007",
+      "title": "Async/Await Inside Map Function Not Working",
+      "body": "Using async/await inside Array.map doesn't wait for promises. map() doesn't await async functions. Solution: Use `Promise.all()` with map: `const results = await Promise.all(items.map(async item => await process(item)))`. Each iteration runs in parallel.",
+      "tags": ["javascript", "async", "promise", "map"],
+      "language": "javascript",
+      "quality_score": 870,
+      "source": "stackoverflow",
+      "url": "https://stackoverflow.com/questions/78901"
+    },
+    {
+      "id": "demo-008",
+      "title": "Flask CORS Error on POST Request",
+      "body": "Getting CORS error when making POST request from frontend. Browser blocks cross-origin requests. Solution: Install flask-cors and add `CORS(app)` to your Flask app. For production, specify allowed origins: `CORS(app, origins=['https://yourdomain.com'])`.",
+      "tags": ["python", "flask", "cors", "api"],
+      "language": "python",
+      "quality_score": 840,
+      "source": "stackoverflow",
+      "url": "https://stackoverflow.com/questions/89012"
+    },
+    {
+      "id": "demo-009",
+      "title": "PostgreSQL Query Slow With Large Table",
+      "body": "Query becomes slow as table grows past 10M rows. EXPLAIN ANALYZE shows sequential scan. Solution: Add appropriate indexes on columns used in WHERE and JOIN clauses. Use partial indexes if queries only filter on specific conditions. Consider VACUUM ANALYZE to update statistics.",
+      "tags": ["sql", "postgresql", "performance", "index"],
+      "language": "sql",
+      "quality_score": 930,
+      "source": "stackoverflow",
+      "url": "https://stackoverflow.com/questions/90123"
+    },
+    {
+      "id": "demo-010",
+      "title": "Python Pandas SettingWithCopyWarning",
+      "body": "Getting 'SettingWithCopyWarning' when modifying DataFrame slice. This happens when you modify a view of the original DataFrame. Solution: Use .copy() to create an explicit copy: `df_subset = df[df['column'] > 0].copy()` then modify `df_subset`. Or use .loc[]: `df.loc[df['column'] > 0, 'new_col'] = value`.",
+      "tags": ["python", "pandas", "dataframe", "warning"],
+      "language": "python",
+      "quality_score": 860,
+      "source": "stackoverflow",
+      "url": "https://stackoverflow.com/questions/01234"
+    }
+  ]
+}

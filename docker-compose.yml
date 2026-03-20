@@ -1,0 +1,55 @@
+# =============================================================================
+# DevVault Docker Compose Configuration
+# =============================================================================
+# This file starts the Endee vector database service that DevVault depends on.
+# DevVault itself (FastAPI + Streamlit) runs directly on the host machine.
+# =============================================================================
+
+version: '3.8'
+
+services:
+  # ---------------------------------------------------------------------------
+  # Endee Vector Database Service
+  # ---------------------------------------------------------------------------
+  endee:
+    # Use the locally built image from your fork
+    # Run: docker build --build-arg BUILD_ARCH=avx2 -t endee-oss:latest -f ./endee-master/infra/Dockerfile ./endee-master
+    image: endee-oss:latest
+
+    container_name: devvault-endee
+
+    ports:
+      - "8080:8080"
+
+    ulimits:
+      nofile: 100000
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "200m"
+        max-file: "5"
+
+    environment:
+      # Number of threads (0 = use all available cores)
+      NDD_NUM_THREADS: 0
+
+      # Auth token (empty = no authentication)
+      # Set this in production to secure your Endee server
+      NDD_AUTH_TOKEN: ""
+
+      # Log level (debug, info, warn, error)
+      ENDEE__LOG_LEVEL: info
+
+    # Persist Endee data
+    volumes:
+      - endee-data:/data
+
+    # Restart policy
+    restart: unless-stopped
+
+# Named volumes for data persistence
+volumes:
+  endee-data:
+    driver: local
