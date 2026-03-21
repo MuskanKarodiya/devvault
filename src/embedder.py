@@ -10,6 +10,7 @@ Generates dense embeddings (sentence-transformers) and sparse embeddings (BM25).
 """
 
 import logging
+import re
 from typing import Any
 
 import numpy as np

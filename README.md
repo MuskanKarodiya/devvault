@@ -79,7 +79,7 @@ Hybrid: Finds auth-specific migration issues with exact error matches ✅
 
 ## 🏗️ Architecture
 
-![DevVault Architecture](EndeeDiagram.jpeg)
+![DevVault Architecture](EndeeArchitectureDiagram.drawio.jpg)
 
 ### System Overview
 
