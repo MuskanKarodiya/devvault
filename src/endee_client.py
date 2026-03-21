@@ -454,6 +454,45 @@ class EndeeClient:
         return results
 
     # =========================================================================
+    # Vector Management
+    # =========================================================================
+
+    async def delete_vector(
+        self,
+        index_name: str,
+        vector_id: str,
+    ) -> dict[str, Any]:
+        """
+        Delete a single vector from an index.
+
+        # LEARN: DELETE /api/v1/index/<name>/vector/<id>/delete
+        # From src/main.cpp line 1065-1092
+        # This removes the vector's metadata, filters, and marks it as deleted in HNSW.
+        # The ID is recycled for new vectors.
+
+        Args:
+            index_name: Name of the index
+            vector_id: ID of the vector to delete
+
+        Returns:
+            API response
+
+        Raises:
+            EndeeAPIError: If deletion fails
+        """
+        path = f"/api/v1/index/{index_name}/vector/{vector_id}/delete"
+
+        try:
+            response = await self.client.delete(path)
+            response.raise_for_status()
+
+            # Return success message
+            return {"success": True, "message": response.text}
+
+        except Exception as e:
+            raise EndeeAPIError(f"Failed to delete vector {vector_id}: {e}")
+
+    # =========================================================================
     # Index Management
     # =========================================================================
 

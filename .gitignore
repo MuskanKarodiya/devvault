@@ -44,6 +44,9 @@ env/
 # Endee data
 endee-data/
 
+# Forked Endee repository (used via Docker, not part of this repo)
+endee-master/
+
 # Logs
 *.log
 
